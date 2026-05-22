@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+
 import '../../../utils/app_colors/app_colors.dart';
 import '../../../utils/app_icons/app_icons.dart';
+import '../../screens/chat/view/chat_screen.dart';
+import '../../screens/find_friend/view/find_friend_screen.dart';
+import '../../screens/friends/view/friend_screen.dart';
+import '../../screens/profile/view/profile_screen.dart';
 import '../custom_text/custom_text.dart';
 
 class NavBar extends StatefulWidget {
@@ -12,31 +17,24 @@ class NavBar extends StatefulWidget {
   const NavBar({required this.currentIndex, super.key});
 
   @override
-  State<NavBar> createState() => _UserNavBarState();
+  State<NavBar> createState() => _NavBarState();
 }
 
-class _UserNavBarState extends State<NavBar> {
+class _NavBarState extends State<NavBar> {
   late int bottomNavIndex;
+
   final List<String> navbarNameList = [
-    "home".tr,
-    "message".tr,
-    "schedule".tr,
-    "favorites".tr,
-    "profile".tr,
+    "Chats".tr,
+    "Friends".tr,
+    "Find Friends".tr,
+    "Profile".tr,
   ];
-  final List<String> selectedIcon = [
-    AppIcons.homeS,
-    AppIcons.messageS,
-    AppIcons.scheduleS,
-    AppIcons.favoriteS,
-    AppIcons.profileS,
-  ];
-  final List<String> unselectedIcon = [
-    AppIcons.homeU,
-    AppIcons.messageU,
-    AppIcons.scheduleU,
-    AppIcons.favoriteU,
-    AppIcons.profileU,
+
+  final List<String> navIcons = [
+    AppIcons.chat,
+    AppIcons.user,
+    AppIcons.friend,
+    AppIcons.user,
   ];
 
   @override
@@ -49,51 +47,55 @@ class _UserNavBarState extends State<NavBar> {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
+      height: 85.h,
+      width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
-          color: Color(0xffFEFEFE),
+        color: const Color(0xffFEFEFE),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20.r),
           topRight: Radius.circular(20.r),
         ),
-        border: Border.all(color: AppColors.grey_03,width: .2),
+        border: Border.all(
+          color: AppColors.grey_03,
+          width: 0.2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Colors.grey.withOpacity(0.1),
             spreadRadius: 1,
             blurRadius: 0,
             offset: const Offset(3, 0),
           ),
-        ]
+        ],
       ),
-      height: 85.h,
-      width: MediaQuery.of(context).size.width,
-      alignment: Alignment.centerLeft,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: List.generate(
-          selectedIcon.length,
+          navIcons.length,
               (index) => InkWell(
             onTap: () => onTap(index),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SizedBox(height: 6.h,),
-                Container(
-                  height: 40.h,
-                  width: 40.w,
-                  alignment: Alignment.center,
-                  child: SvgPicture.asset(
-                    index == bottomNavIndex ? selectedIcon[index] : unselectedIcon[index],
-                    height: 24.h,
-                    width: 24.w,
+                SvgPicture.asset(
+                  navIcons[index],
+                  height: 24.h,
+                  width: 24.w,
+                  colorFilter: ColorFilter.mode(
+                    index == bottomNavIndex
+                        ? AppColors.primary
+                        : AppColors.grey_03,
+                    BlendMode.srcIn,
                   ),
                 ),
+                SizedBox(height: 5.h),
                 CustomText(
                   text: navbarNameList[index],
-                  color: index == bottomNavIndex ? AppColors.primary : AppColors.grey_03,
-                  fontWeight: FontWeight.w400,
                   fontSize: 12.w,
+                  fontWeight: FontWeight.w400,
+                  color: index == bottomNavIndex
+                      ? AppColors.primary
+                      : AppColors.grey_03,
                 ),
               ],
             ),
@@ -111,19 +113,16 @@ class _UserNavBarState extends State<NavBar> {
 
       switch (index) {
         case 0:
-          // Get.offAll(() => HomeScreen());
+          Get.offAll(() => ChatScreen());
           break;
         case 1:
-          // Get.to(() => MessageListScreen());
+          Get.offAll(() => FriendScreen());
           break;
         case 2:
-          // Get.to(() => MyCalendarScreen());
+          Get.offAll(() => FindFriendScreen());
           break;
         case 3:
-          // Get.to(() => FavoritesScreen());
-          break;
-        case 4:
-          // Get.to(() => ProfileScreen());
+          Get.offAll(() => ProfileScreen());
           break;
       }
     }

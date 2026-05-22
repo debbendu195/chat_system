@@ -7,7 +7,8 @@ import '../../../../core/app_routes/app_routes.dart';
 class AuthController extends GetxController {
   final FirebaseAuth auth = FirebaseAuth.instance;
 
-  /// Controllers (ONLY DATA)
+  User? get currentUser => auth.currentUser;
+
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -15,6 +16,7 @@ class AuthController extends GetxController {
 
   RxBool signUpLoading = false.obs;
   RxBool loginLoading = false.obs;
+  RxBool forgotPasswordLoading = false.obs;
 
   /// ================= SIGN UP =================
   Future<void> signUp({
@@ -95,7 +97,7 @@ class AuthController extends GetxController {
 
       clearLoginData();
 
-      Get.offAllNamed(AppRoutes.homeScreen);
+      Get.offAllNamed(AppRoutes.chatScreen);
 
     } on FirebaseAuthException catch (e) {
 
@@ -116,6 +118,53 @@ class AuthController extends GetxController {
 
     emailController.clear();
     passwordController.clear();
+  }
+
+  /// ================= FORGOT PASSWORD =================
+
+  Future<void> forgotPassword({
+    required String email,
+  }) async {
+
+    try {
+
+      forgotPasswordLoading.value = true;
+
+      // SEND RESET EMAIL
+
+      await auth.sendPasswordResetEmail(
+        email: email,
+      );
+
+      Get.snackbar(
+        "Success",
+        "Password reset link sent to your email",
+      );
+
+      // CLEAR EMAIL FIELD
+
+      emailController.clear();
+
+      // GO TO LOGIN SCREEN
+
+      Get.offAllNamed(AppRoutes.loginScreen);
+
+    } on FirebaseAuthException catch (e) {
+
+      Get.snackbar(
+        "Error",
+        e.message ?? "Something went wrong",
+      );
+
+    } finally {
+
+      forgotPasswordLoading.value = false;
+    }
+  }
+
+  Future<void> logout() async {
+    await auth.signOut();
+    Get.offAllNamed(AppRoutes.loginScreen);
   }
 
 

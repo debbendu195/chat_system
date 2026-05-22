@@ -17,6 +17,7 @@ class CustomShowDialog extends StatefulWidget {
   final bool? showColumnButton;
   final bool? showCloseButton;
   final Color? textColor;
+  final Color? buttonTextColor;
   const CustomShowDialog(
       {super.key,
       required this.title,
@@ -27,7 +28,9 @@ class CustomShowDialog extends StatefulWidget {
       this.rightTextButton,
       this.showRowButton = false,
       this.showColumnButton = false,
-      this.textColor = Colors.black, this.showCloseButton = false});
+      this.textColor = Colors.black,
+      this.showCloseButton = false,
+      this.buttonTextColor});
 
   @override
   State<CustomShowDialog> createState() => _CustomShowDialogState();

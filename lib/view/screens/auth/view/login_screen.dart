@@ -27,6 +27,20 @@ class LoginScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Container(
+                    height: 100,
+                    width: 100,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Icon(
+                      Icons.chat_bubble_rounded,
+                      color: AppColors.white,
+                      size: 60,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
                   CustomText(
                     text: 'Welcome Back!',
                     fontWeight: FontWeight.w700,

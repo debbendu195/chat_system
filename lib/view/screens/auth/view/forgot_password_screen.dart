@@ -32,11 +32,11 @@ class ForgotPasswordScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 30,
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   CustomText(
                     text: 'Enter Your email to receive a password resat a link',
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
                   Container(
                     width: 100,
                     height: 100,
@@ -44,7 +44,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                       color: AppColors.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(50)
                     ),
-                    child: Icon(Icons.lock_reset_rounded),
+                    child: Icon(Icons.lock_reset_rounded, size: 50,),
                   ),
                   CustomFormCard(
                     title: 'Email',
@@ -57,24 +57,23 @@ class ForgotPasswordScreen extends StatelessWidget {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 15),
+                  SizedBox(height: 15),
                   Obx(() {
                     return CustomButton(
-                      isLoading: authController.loginLoading.value,
+                      isLoading: authController.forgotPasswordLoading.value,
                       onTap: () {
                         if (formKey.currentState!.validate()) {
-                          authController.signIn(
+                          authController.forgotPassword(
                             email: authController.emailController.text.trim(),
-                            password: authController.passwordController.text.trim(),
                           );
                         }
                       },
-                      title: 'Sign In',
+                      title: 'Send Reset Link',
                       borderRadius: 15,
                     );
                   }),
 
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
