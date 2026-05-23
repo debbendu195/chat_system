@@ -7,6 +7,8 @@ import 'package:tutor_app/view/components/custom_from_card/custom_from_card.dart
 import 'package:tutor_app/view/components/custom_text/custom_text.dart';
 import 'package:tutor_app/view/screens/auth/controller/auth_controller.dart';
 
+import '../../../components/custom_loader/custom_loader.dart';
+
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
@@ -76,8 +78,9 @@ class LoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 15),
                   Obx(() {
-                    return CustomButton(
-                      isLoading: authController.loginLoading.value,
+                    return authController.loginLoading.value
+                        ? const CustomLoader()
+                        :   CustomButton(
                       onTap: () {
                         if (formKey.currentState!.validate()) {
                           authController.signIn(

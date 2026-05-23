@@ -3,6 +3,7 @@ import '../../view/screens/auth/view/forgot_password_screen.dart';
 import '../../view/screens/auth/view/login_screen.dart';
 import '../../view/screens/auth/view/register_screen.dart';
 import '../../view/screens/chat/view/chat_screen.dart';
+import '../../view/screens/friends/view/friend_request_screen.dart';
 import '../../view/screens/friends/view/friend_screen.dart';
 import '../../view/screens/profile/view/change_password_screen.dart';
 import '../../view/screens/profile/view/edit_profile_screen.dart';
@@ -20,6 +21,7 @@ class AppRoutes {
   static const String chatScreen = "/ChatScreen";
   static const String editProfileScreen = "/EditProfileScreen";
   static const String changePasswordScreen = "/ChangePasswordScreen";
+  static const String friendRequestScreen = "/FriendRequestScreen";
 
 
   static List<GetPage> routes = [
@@ -33,6 +35,7 @@ class AppRoutes {
     GetPage(name: chatScreen, page: () => ChatScreen()),
     GetPage(name: editProfileScreen, page: () => EditProfileScreen()),
     GetPage(name: changePasswordScreen, page: () => ChangePasswordScreen()),
+    GetPage(name: friendRequestScreen, page: () => FriendRequestScreen()),
 
 
 

@@ -4,6 +4,7 @@ import 'package:tutor_app/view/components/custom_button/custom_button.dart';
 import 'package:tutor_app/view/components/custom_from_card/custom_from_card.dart';
 import 'package:tutor_app/view/components/custom_royel_appbar/custom_royel_appbar.dart';
 
+import '../../../components/custom_loader/custom_loader.dart';
 import '../controller/profile_controller.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -83,8 +84,9 @@ class ChangePasswordScreen extends StatelessWidget {
                   // ================= BUTTON =================
 
                   Obx(() {
-                    return CustomButton(
-                      isLoading: profileController.changePasswordLoading.value,
+                    return profileController.changePasswordLoading.value
+                        ? const CustomLoader()
+                        :   CustomButton(
                       onTap: () {
                         if (formKey.currentState!.validate()) {
                           profileController.changePassword();

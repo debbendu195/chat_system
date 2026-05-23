@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tutor_app/view/screens/profile/controller/profile_controller.dart';
 import '../../../components/custom_button/custom_button.dart';
 import '../../../components/custom_from_card/custom_from_card.dart';
+import '../../../components/custom_loader/custom_loader.dart';
 import '../../../components/custom_royel_appbar/custom_royel_appbar.dart';
 
 class EditProfileScreen extends StatelessWidget {
@@ -46,9 +47,9 @@ class EditProfileScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 20),
                   Obx(() {
-                    return CustomButton(
-                      isLoading:
-                      profileController.updateProfileLoading.value,
+                    return profileController.updateProfileLoading.value
+                        ? const CustomLoader()
+                        :   CustomButton(
                       onTap: () {
                         if (formKey.currentState!.validate()) {
                           profileController.updateProfile(

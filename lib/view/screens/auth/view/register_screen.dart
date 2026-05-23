@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tutor_app/utils/app_colors/app_colors.dart';
 import 'package:tutor_app/view/components/custom_button/custom_button.dart';
 import 'package:tutor_app/view/components/custom_from_card/custom_from_card.dart';
+import 'package:tutor_app/view/components/custom_loader/custom_loader.dart';
 import 'package:tutor_app/view/components/custom_text/custom_text.dart';
 import 'package:tutor_app/view/screens/auth/controller/auth_controller.dart';
 
@@ -99,8 +100,9 @@ class RegisterScreen extends StatelessWidget {
                   ),
 
                   Obx(() {
-                    return CustomButton(
-                      isLoading: authController.signUpLoading.value,
+                    return authController.signUpLoading.value
+                        ? const CustomLoader()
+                        :  CustomButton(
                       onTap: () {
                         if (formKey.currentState!.validate()) {
                           authController.signUp( name: authController.nameController.text.trim(),
